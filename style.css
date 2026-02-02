@@ -1,0 +1,1086 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Poppins', sans-serif;
+background: url("pothole-bg.jpg") no-repeat center center fixed;
+background-size: cover;
+color: #fff;
+min-height: 100vh;
+position: relative;
+display: flex;
+flex-direction: column;
+margin: 0;
+}
+
+/* Dark transparent overlay */
+.background-overlay {
+position: fixed;
+top: 0;
+left: 0;
+height: 100%;
+width: 100%;
+background: rgba(0, 0, 0, 0.5);
+z-index: -1;
+}
+
+/* Page title */
+.page-heading {
+margin-top: 20px;
+text-align: center;
+padding: 0 10px;
+}
+
+.page-heading h1 {
+font-size: 3rem;
+color: #fce306;
+font-weight: bold;
+text-shadow: 1px 1px 2px #000;
+margin: 0;
+}
+
+/* Container for forms */
+.login-container,
+.report-container {
+background-color: rgba(255, 255, 255, 0.95);
+border-radius: 16px;
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+width: 90%;
+max-width: 420px;
+padding: 30px;
+color: #333;
+margin: 20px auto;
+}
+
+/* Heading inside containers */
+.login-container h2,
+.report-container h2 {
+color: #b71c1c;
+margin-bottom: 20px;
+text-align: center;
+font-size: 1.5rem;
+}
+
+/* Form controls */
+input,
+textarea,
+select,
+button {
+width: 100%;
+padding: 12px;
+margin: 8px 0 12px;
+font-size: 1rem;
+border-radius: 8px;
+border: 1px solid #ccc;
+font-family: inherit;
+}
+
+/* Buttons */
+button {
+background-color: #b71c1c;
+color: #fff;
+border: none;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s;
+min-height: 44px; /* Better touch target for mobile */
+}
+
+button:hover {
+background-color: #d32f2f;
+}
+
+button:disabled {
+background-color: #ccc;
+cursor: not-allowed;
+}
+
+/* Links */
+a {
+color: #b71c1c;
+text-decoration: none;
+}
+
+a:hover {
+text-decoration: underline;
+}
+
+/* Logo */
+.logo {
+width: 80px;
+display: block;
+margin: 0 auto 15px;
+}
+
+/* Optional extras */
+.forgot-link {
+text-align: right;
+margin: 10px 0;
+}
+
+/* Image preview */
+#preview {
+margin-top: 10px;
+border-radius: 8px;
+border: 1px solid #ccc;
+max-height: 150px;
+max-width: 100%;
+display: block;
+}
+
+/* Map frame */
+iframe#map {
+border: 1px solid #b71c1c;
+border-radius: 8px;
+margin-top: 10px;
+width: 100%;
+height: 200px;
+}
+
+/* Logout button style */
+.logout-btn {
+background-color: #666;
+margin-top: 10px;
+}
+
+.logout-btn:hover {
+background-color: #888;
+}
+
+/* Alert Styles */
+.alert-container {
+margin: 15px 0;
+}
+
+.alert {
+display: none;
+padding: 12px;
+border-radius: 8px;
+margin: 10px 0;
+font-size: 0.9rem;
+word-wrap: break-word;
+}
+
+.alert.success {
+background-color: #d4edda;
+color: #155724;
+border: 1px solid #c3e6cb;
+}
+
+.alert.error {
+background-color: #f8d7da;
+color: #721c24;
+border: 1px solid #f5c6cb;
+}
+
+/* Thank You Page Styles */
+.thankyou-container {
+text-align: center;
+padding: 40px 20px !important;
+}
+
+.thankyou-container h2 {
+font-size: 2.2rem;
+margin-bottom: 30px;
+color: #2e7d32;
+}
+
+.report-info {
+background: rgba(46, 125, 50, 0.1);
+padding: 20px;
+border-radius: 8px;
+margin: 20px 0;
+text-align: left;
+}
+
+.report-info strong {
+color: #2e7d32;
+font-size: 1.2rem;
+}
+
+.success-message {
+margin-top: 15px;
+color: #555;
+line-height: 1.6;
+}
+
+.report-status {
+margin-top: 15px;
+padding: 10px;
+background: rgba(255, 152, 0, 0.1);
+border-radius: 5px;
+}
+
+.action-button {
+background-color: #2e7d32 !important;
+margin-top: 20px;
+padding: 12px 25px !important;
+min-height: 48px;
+}
+
+.action-button:hover {
+background-color: #1b5e20 !important;
+}
+
+/* Loading Spinner */
+#loadingSpinner {
+text-align: center;
+color: #2e7d32;
+margin: 10px 0;
+font-size: 0.9rem;
+}
+
+/* Progress Indicator */
+#upload-progress {
+color: #2e7d32;
+text-align: center;
+margin: 10px 0;
+padding: 10px;
+background: rgba(46, 125, 50, 0.1);
+border-radius: 5px;
+}
+
+/* Forgot Password Styles */
+.forgot-container {
+text-align: center;
+}
+
+.forgot-container h2 {
+margin-bottom: 15px;
+}
+
+.form-description {
+color: #666;
+margin-bottom: 25px;
+font-size: 0.95rem;
+line-height: 1.5;
+}
+
+.input-field {
+margin-bottom: 20px;
+text-align: left;
+}
+
+.input-field label {
+display: block;
+margin-bottom: 8px;
+color: #444;
+font-size: 0.9rem;
+font-weight: 500;
+}
+
+.back-link {
+margin-top: 20px;
+}
+
+.back-link a {
+color: #b71c1c;
+text-decoration: none;
+font-size: 0.9rem;
+transition: color 0.3s ease;
+}
+
+.back-link a:hover {
+color: #d32f2f;
+text-decoration: none;
+}
+
+/* FOOTER STYLES - COMPREHENSIVE FIX */
+.site-footer {
+background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(30, 30, 30, 0.95) 100%);
+color: #ffffff;
+padding: 40px 20px 25px;
+margin-top: auto;
+width: 100%;
+border-top: 3px solid #b71c1c;
+box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3);
+position: relative;
+}
+
+.site-footer::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 1px;
+background: linear-gradient(90deg, transparent, #fce306, transparent);
+}
+
+/* Complex Footer Layout (register, report, thankyou pages) */
+.footer-content {
+max-width: 1200px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 40px;
+padding: 0 15px;
+}
+
+.footer-section {
+padding: 0 10px;
+}
+
+.footer-section h3 {
+color: #fce306;
+font-size: 1.2rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 20px;
+position: relative;
+display: inline-block;
+}
+
+.footer-section h3::after {
+content: '';
+position: absolute;
+bottom: -8px;
+left: 0;
+width: 50px;
+height: 3px;
+background: linear-gradient(90deg, #b71c1c, #d32f2f);
+border-radius: 2px;
+}
+
+.footer-section p {
+color: rgba(255, 255, 255, 0.9);
+line-height: 1.7;
+margin: 12px 0;
+font-size: 0.95rem;
+}
+
+.footer-section .highlight {
+color: #fce306;
+font-weight: 600;
+text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.footer-section .version {
+display: inline-block;
+background: linear-gradient(135deg, rgba(183, 28, 28, 0.3), rgba(211, 47, 47, 0.3));
+color: #fce306;
+padding: 6px 12px;
+border-radius: 20px;
+font-size: 0.8rem;
+font-weight: 600;
+margin-top: 10px;
+border: 1px solid rgba(252, 227, 6, 0.3);
+}
+
+.footer-section.about {
+text-align: left;
+}
+
+.footer-section.contact {
+text-align: center;
+}
+
+.footer-section.disclaimer {
+text-align: right;
+}
+
+.footer-bottom {
+text-align: center;
+margin-top: 35px;
+padding-top: 20px;
+border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-bottom p {
+color: rgba(255, 255, 255, 0.7);
+font-size: 0.9rem;
+line-height: 1.6;
+margin: 0;
+font-style: italic;
+}
+
+/* Simple Footer Layout (login, forgot pages) - Direct footer sections */
+.site-footer > .footer-section {
+max-width: 500px;
+margin: 0 auto;
+text-align: center;
+padding: 0;
+}
+
+.site-footer > .footer-section h3 {
+color: #fce306;
+font-size: 1.3rem;
+margin-bottom: 15px;
+font-weight: 700;
+}
+
+.site-footer > .footer-section h3::after {
+left: 50%;
+transform: translateX(-50%);
+width: 60px;
+}
+
+.site-footer > .footer-section p {
+margin: 8px 0;
+font-size: 0.95rem;
+color: rgba(255, 255, 255, 0.9);
+}
+
+/* MOBILE RESPONSIVE STYLES */
+@media (max-width: 768px) {
+body {
+font-size: 14px;
+}
+
+.page-heading {
+margin-top: 10px;
+padding: 0 5px;
+}
+
+.page-heading h1 {
+font-size: 2rem;
+margin: 0;
+line-height: 1.2;
+}
+
+.login-container,
+.report-container {
+width: 95%;
+max-width: none;
+padding: 20px 15px;
+margin: 15px auto;
+border-radius: 12px;
+}
+
+.login-container h2,
+.report-container h2 {
+font-size: 1.3rem;
+margin-bottom: 15px;
+}
+
+input,
+textarea,
+select,
+button {
+padding: 14px 12px;
+font-size: 16px; /* Prevents zoom on iOS */
+margin: 6px 0 10px;
+}
+
+textarea {
+min-height: 80px;
+resize: vertical;
+}
+
+button {
+min-height: 48px;
+font-size: 16px;
+}
+
+/* MOBILE FOOTER STYLES */
+.site-footer {
+padding: 30px 15px 20px;
+}
+
+/* Complex footer mobile layout */
+.footer-content {
+grid-template-columns: 1fr;
+gap: 25px;
+padding: 0 10px;
+}
+
+.footer-section {
+text-align: center !important;
+padding: 0;
+}
+
+.footer-section h3 {
+font-size: 1.1rem;
+margin-bottom: 15px;
+text-align: center;
+}
+
+.footer-section h3::after {
+left: 50%;
+transform: translateX(-50%);
+width: 40px;
+}
+
+.footer-section p {
+font-size: 0.9rem;
+text-align: center;
+margin: 10px 0;
+}
+
+.footer-section .version {
+font-size: 0.75rem;
+padding: 5px 10px;
+}
+
+.footer-bottom {
+margin-top: 25px;
+padding-top: 15px;
+}
+
+.footer-bottom p {
+font-size: 0.85rem;
+}
+
+/* Simple footer mobile */
+.site-footer > .footer-section {
+padding: 0 10px;
+}
+
+.site-footer > .footer-section h3 {
+font-size: 1.15rem;
+margin-bottom: 12px;
+}
+
+.site-footer > .footer-section p {
+font-size: 0.9rem;
+margin: 6px 0;
+}
+
+/* Thank you page mobile */
+.thankyou-container {
+padding: 25px 15px !important;
+}
+
+.thankyou-container h2 {
+font-size: 1.6rem;
+margin-bottom: 20px;
+line-height: 1.3;
+}
+
+.report-info {
+padding: 15px;
+margin: 15px 0;
+}
+
+.report-info strong {
+font-size: 1.1rem;
+}
+
+.success-message {
+font-size: 0.9rem;
+margin-top: 10px;
+}
+
+.action-button {
+padding: 14px 20px !important;
+font-size: 16px;
+width: 100%;
+}
+
+.logout-btn {
+width: 100%;
+margin-top: 8px;
+}
+
+/* Alert mobile styles */
+.alert {
+font-size: 0.85rem;
+padding: 10px;
+}
+
+/* Form enhancements for mobile */
+.forgot-container .form-description {
+font-size: 0.9rem;
+margin-bottom: 20px;
+}
+
+.input-field label {
+font-size: 0.85rem;
+}
+
+/* Map responsiveness */
+iframe#map {
+height: 150px;
+}
+
+/* Image preview mobile */
+#preview {
+max-height: 120px;
+}
+
+/* Progress indicator mobile */
+#upload-progress {
+font-size: 0.85rem;
+padding: 8px;
+}
+
+#upload-progress p {
+margin: 5px 0;
+}
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+.page-heading h1 {
+font-size: 1.7rem;
+}
+
+.login-container,
+.report-container {
+width: 98%;
+padding: 15px 12px;
+margin: 10px auto;
+}
+
+.login-container h2,
+.report-container h2 {
+font-size: 1.2rem;
+}
+
+input,
+textarea,
+select,
+button {
+padding: 12px 10px;
+}
+
+textarea {
+min-height: 70px;
+}
+
+.site-footer {
+padding: 25px 10px 15px;
+}
+
+.footer-content {
+gap: 20px;
+padding: 0 5px;
+}
+
+.footer-section h3 {
+font-size: 1rem;
+margin-bottom: 12px;
+}
+
+.footer-section p {
+font-size: 0.85rem;
+}
+
+.footer-section .version {
+font-size: 0.7rem;
+padding: 4px 8px;
+}
+
+.footer-bottom p {
+font-size: 0.8rem;
+}
+
+.thankyou-container h2 {
+font-size: 1.4rem;
+}
+
+.report-info {
+padding: 12px;
+}
+
+.report-info strong {
+font-size: 1rem;
+}
+
+.success-message {
+font-size: 0.85rem;
+}
+
+iframe#map {
+height: 120px;
+}
+}
+
+/* Landscape orientation on mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+.page-heading {
+margin-top: 5px;
+}
+
+.page-heading h1 {
+font-size: 1.8rem;
+}
+
+.login-container,
+.report-container {
+margin: 10px auto;
+}
+
+.site-footer {
+padding: 20px 15px 15px;
+}
+
+.footer-content {
+gap: 20px;
+}
+
+.footer-section h3 {
+margin-bottom: 10px;
+}
+
+.footer-bottom {
+margin-top: 20px;
+padding-top: 12px;
+}
+}
+
+/* Animation Effects */
+@keyframes glow {
+from {
+text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+to {
+text-shadow: 0 0 8px rgba(252, 227, 6, 0.6);
+}
+}
+
+.page-heading h1 {
+animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Input validation styles */
+input:invalid {
+border-color: #dc3545;
+}
+
+input:valid {
+border-color: #28a745;
+}
+
+/* Accessibility improvements */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+outline: 2px solid #b71c1c;
+outline-offset: 2px;
+}
+
+/* Enhanced loading state */
+.loading {
+opacity: 0.7;
+pointer-events: none;
+}
+
+/* Status indicators */
+.status-pending {
+color: #ff9800;
+}
+
+.status-approved {
+color: #4caf50;
+}
+
+.status-rejected {
+color: #f44336;
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+button:hover {
+background-color: #b71c1c; /* Remove hover effects on touch devices */
+}
+  
+.action-button:hover {
+background-color: #2e7d32 !important;
+}
+  
+.logout-btn:hover {
+background-color: #666;
+}
+}
+
+/* Fix for iOS Safari viewport units */
+@supports (-webkit-touch-callout: none) {
+body {
+min-height: -webkit-fill-available;
+}
+}
+
+/* FOOTER STYLES - COMPLETE FIX */
+.site-footer {
+background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(30, 30, 30, 0.95) 100%);
+color: #ffffff;
+padding: 40px 20px 25px;
+margin-top: auto;
+width: 100%;
+border-top: 3px solid #b71c1c;
+box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Footer Content Container */
+.footer-content {
+max-width: 1200px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 40px;
+align-items: start;
+}
+
+/* Individual Footer Sections */
+.footer-section {
+display: flex;
+flex-direction: column;
+}
+
+/* Section Headings */
+.footer-section h3 {
+color: #fce306;
+font-size: 1.1rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 20px;
+position: relative;
+}
+
+.footer-section h3::after {
+content: '';
+position: absolute;
+bottom: -8px;
+left: 0;
+width: 50px;
+height: 3px;
+background: linear-gradient(90deg, #b71c1c, #d32f2f);
+border-radius: 2px;
+}
+
+/* Section Paragraphs */
+.footer-section p {
+color: rgba(255, 255, 255, 0.9);
+line-height: 1.7;
+margin: 8px 0;
+font-size: 0.95rem;
+}
+
+/* Highlight Text */
+.footer-section .highlight {
+color: #fce306;
+font-weight: 600;
+}
+
+/* Version Badge */
+.footer-section .version {
+display: inline-block;
+background: linear-gradient(135deg, rgba(183, 28, 28, 0.3), rgba(211, 47, 47, 0.3));
+color: #fce306;
+padding: 6px 12px;
+border-radius: 20px;
+font-size: 0.8rem;
+font-weight: 600;
+margin-top: 10px;
+border: 1px solid rgba(252, 227, 6, 0.3);
+}
+
+/* Quick Links List */
+.footer-section ul {
+list-style: none;
+padding: 0;
+margin: 0;
+}
+
+.footer-section ul li {
+margin: 8px 0;
+}
+
+.footer-section ul li a {
+color: rgba(255, 255, 255, 0.9);
+text-decoration: none;
+font-size: 0.95rem;
+transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+color: #fce306;
+text-decoration: underline;
+}
+
+/* Alignment Classes */
+.footer-section.about {
+text-align: left;
+}
+
+.footer-section.about h3::after {
+left: 0;
+}
+
+.footer-section.contact {
+text-align: center;
+}
+
+.footer-section.contact h3::after {
+left: 50%;
+transform: translateX(-50%);
+}
+
+.footer-section.disclaimer {
+text-align: right;
+}
+
+.footer-section.disclaimer h3::after {
+right: 0;
+left: auto;
+}
+
+/* Footer sections without specific class (components/footer.html) */
+.footer-section:nth-child(1):not(.about):not(.contact):not(.disclaimer) {
+text-align: left;
+}
+
+.footer-section:nth-child(2):not(.about):not(.contact):not(.disclaimer) {
+text-align: center;
+}
+
+.footer-section:nth-child(2):not(.about):not(.contact):not(.disclaimer) h3::after {
+left: 50%;
+transform: translateX(-50%);
+}
+
+.footer-section:nth-child(3):not(.about):not(.contact):not(.disclaimer) {
+text-align: right;
+}
+
+.footer-section:nth-child(3):not(.about):not(.contact):not(.disclaimer) h3::after {
+right: 0;
+left: auto;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+text-align: center;
+margin-top: 35px;
+padding-top: 20px;
+border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-bottom p {
+color: rgba(255, 255, 255, 0.8);
+font-size: 0.9rem;
+line-height: 1.6;
+margin: 0;
+font-style: italic;
+}
+
+/* MOBILE RESPONSIVE - 768px and below */
+@media (max-width: 768px) {
+.site-footer {
+padding: 30px 15px 20px;
+}
+
+.footer-content {
+grid-template-columns: 1fr;
+gap: 25px;
+text-align: center;
+}
+
+.footer-section {
+text-align: center !important;
+}
+
+.footer-section h3 {
+text-align: center;
+font-size: 1rem;
+margin-bottom: 15px;
+}
+
+.footer-section h3::after {
+left: 50% !important;
+right: auto !important;
+transform: translateX(-50%);
+width: 40px;
+}
+
+.footer-section p {
+text-align: center;
+font-size: 0.9rem;
+margin: 10px 0;
+}
+
+.footer-section ul {
+text-align: center;
+}
+
+.footer-section ul li a {
+font-size: 0.9rem;
+}
+
+.footer-section .version {
+font-size: 0.75rem;
+padding: 5px 10px;
+}
+
+.footer-bottom {
+margin-top: 25px;
+padding-top: 15px;
+}
+
+.footer-bottom p {
+font-size: 0.85rem;
+text-align: center;
+}
+}
+
+/* EXTRA SMALL MOBILE - 480px and below */
+@media (max-width: 480px) {
+.site-footer {
+padding: 25px 10px 15px;
+}
+
+.footer-content {
+gap: 20px;
+}
+
+.footer-section h3 {
+font-size: 0.95rem;
+margin-bottom: 12px;
+}
+
+.footer-section h3::after {
+width: 35px;
+height: 2px;
+}
+
+.footer-section p {
+font-size: 0.85rem;
+margin: 8px 0;
+}
+
+.footer-section ul li a {
+font-size: 0.85rem;
+}
+
+.footer-section .version {
+font-size: 0.7rem;
+padding: 4px 8px;
+}
+
+.footer-bottom {
+margin-top: 20px;
+padding-top: 12px;
+}
+
+.footer-bottom p {
+font-size: 0.8rem;
+line-height: 1.5;
+}
+}
+
+/* LANDSCAPE MOBILE */
+@media (max-width: 768px) and (orientation: landscape) {
+.site-footer {
+padding: 20px 15px 15px;
+}
+
+.footer-content {
+gap: 20px;
+}
+
+.footer-section h3 {
+margin-bottom: 10px;
+}
+
+.footer-bottom {
+margin-top: 20px;
+padding-top: 12px;
+}
+}

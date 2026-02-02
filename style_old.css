@@ -1,0 +1,356 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: url("pothole-bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+/* Dark transparent overlay */
+.background-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: -1;
+}
+
+/* Page title */
+.page-heading {
+  margin-top: 30px;
+  text-align: center;
+}
+.page-heading h1 {
+  font-size: 3rem;
+  color: #fce306;
+  font-weight: bold;
+  margin-left: 40px;
+  text-shadow: 1px 1px 2px #000;
+}
+
+/* Container for forms */
+.login-container,
+.report-container {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 420px;
+  padding: 30px;
+  color: #333;
+  margin: 40px auto;
+}
+
+/* Heading inside containers */
+.login-container h2,
+.report-container h2 {
+  color: #b71c1c;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Form controls */
+input,
+textarea,
+select,
+button {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0 15px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Buttons */
+button {
+  background-color: #b71c1c;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background-color: #d32f2f;
+}
+
+/* Links */
+a {
+  color: #b71c1c;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Logo */
+.logo {
+  width: 80px;
+  display: block;
+  margin: 0 auto 15px;
+}
+
+/* Optional extras */
+.forgot-link {
+  text-align: right;
+}
+
+/* Image preview */
+#preview {
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  max-height: 100px;
+}
+
+/* Map frame */
+iframe#map {
+  border: 1px solid #b71c1c;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+/* Logout button style */
+.logout-btn {
+  background-color: #666;
+  margin-top: 10px;
+}
+
+/* Thank You Page Styles */
+.thankyou-container {
+  text-align: center;
+  padding: 40px 30px !important;
+}
+
+.thankyou-container h2 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: #2e7d32;
+}
+
+.report-info {
+  background: rgba(46, 125, 50, 0.1);
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.report-info strong {
+  color: #2e7d32;
+  font-size: 1.2rem;
+}
+
+.success-message {
+  margin-top: 15px;
+  color: #555;
+}
+
+.action-button {
+  background-color: #2e7d32 !important;
+  margin-top: 20px;
+  padding: 12px 25px !important;
+}
+
+.action-button:hover {
+  background-color: #1b5e20 !important;
+}
+
+@media (max-width: 768px) {
+  .page-heading h1 {
+    font-size: 2rem;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .login-container,
+  .report-container {
+    width: 95%;
+    padding: 20px;
+  }
+  
+  .thankyou-container {
+    padding: 30px 20px !important;
+  }
+  
+  .thankyou-container h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* Forgot Password Styles */
+.forgot-container {
+  text-align: center;
+}
+
+.forgot-container h2 {
+  margin-bottom: 15px;
+}
+
+.form-description {
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 0.95rem;
+}
+
+.input-field {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #444;
+  font-size: 0.9rem;
+}
+
+.back-link {
+  margin-top: 20px;
+}
+
+.back-link a {
+  color: #b71c1c;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.back-link a:hover {
+  color: #d32f2f;
+  text-decoration: none;
+}
+
+/* Footer Styles */
+.site-footer {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.95), rgba(40, 40, 40, 0.95));
+  color: #fff;
+  padding: 40px 0 25px;
+  margin-top: auto;
+  width: 100%;
+  border-top: 3px solid #b71c1c;
+  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.footer-section {
+  padding: 0 15px;
+}
+
+.footer-section.about {
+  text-align: left;
+}
+
+.footer-section.contact {
+  text-align: center;
+}
+
+.footer-section.disclaimer {
+  text-align: right;
+}
+
+.footer-section h3 {
+  color: #fce306;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  display: inline-block;
+}
+
+.footer-section h3::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: #b71c1c;
+}
+
+.footer-section p {
+  margin: 8px 0;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+
+.footer-section .highlight {
+  color: #fce306;
+  font-weight: 500;
+}
+
+.footer-section .version {
+  display: inline-block;
+  background: rgba(183, 28, 28, 0.2);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  margin-top: 5px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 900px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .footer-section.about,
+  .footer-section.contact,
+  .footer-section.disclaimer {
+    text-align: center;
+  }
+
+  .footer-section h3::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Animation Effects */
+@keyframes glow {
+  from {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+  to {
+    text-shadow: 0 0 8px rgba(252, 227, 6, 0.6);
+  }
+}
+
+.page-heading h1 {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+

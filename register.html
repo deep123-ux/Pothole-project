@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register - Pothole Watch</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page-heading">
+<h1>POTHOLE WATCH INDIA 🕳️</h1>
+</div>
+
+<div class="login-container">
+<h2>Create an Account</h2>
+<form id="registerForm">
+<input type="text" id="newUsername" placeholder="Username" required minlength="3">
+<input type="email" id="newEmail" placeholder="Email" required>
+<input type="password" id="newPassword" placeholder="Password (min 6 characters)" required minlength="6">
+<input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+<button type="submit" id="registerBtn">Register</button>
+<div id="loadingSpinner" style="display: none; text-align: center; color: #2e7d32;">Creating account...</div>
+</form>
+<p>Already have an account? <a href="login.html">Login here</a></p>
+
+<!-- Alert Messages -->
+<div class="alert-container">
+<div class="alert success" style="display: none; background: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin: 10px 0;">
+<span class="alert-message"></span>
+</div>
+<div class="alert error" style="display: none; background: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin: 10px 0;">
+<span class="alert-message"></span>
+</div>
+</div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+
+<!-- Config -->
+<script src="firebase-config.js"></script>
+
+<script>
+// Elements
+const registerForm = document.getElementById('registerForm');
+const registerBtn = document.getElementById('registerBtn');
+const loadingSpinner = document.getElementById('loadingSpinner');
+const successAlert = document.querySelector('.alert.success');
+const errorAlert = document.querySelector('.alert.error');
+
+// Show/hide alert functions
+function showSuccess(message) {
+    successAlert.querySelector('.alert-message').textContent = message;
+    successAlert.style.display = 'block';
+    errorAlert.style.display = 'none';
+    setTimeout(() => successAlert.style.display = 'none', 5000);
+}
+
+function showError(message) {
+    errorAlert.querySelector('.alert-message').textContent = message;
+    errorAlert.style.display = 'block';
+    successAlert.style.display = 'none';
+    setTimeout(() => errorAlert.style.display = 'none', 5000);
+}
+
+registerForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    
+    const username = document.getElementById("newUsername").value.trim();
+    const email = document.getElementById("newEmail").value.trim();
+    const password = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    // Client-side validation
+    if (username.length < 3) {
+        showError("Username must be at least 3 characters long.");
+        return;
+    }
+
+    if (password.length < 6) {
+        showError("Password must be at least 6 characters long.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showError("Passwords do not match!");
+        return;
+    }
+
+    // Email format validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        showError("Please enter a valid email address.");
+        return;
+    }
+
+    try {
+        // Show loading state
+        registerBtn.disabled = true;
+        registerBtn.textContent = 'Creating Account...';
+        loadingSpinner.style.display = 'block';
+
+        console.log('Attempting to register user:', email);
+
+        // Register user using Firebase Helper
+        const result = await FirebaseHelper.registerUser(email, password, username);
+        
+        if (result.success) {
+            console.log('Registration successful for user:', result.user.uid);
+            showSuccess("Account created successfully! You can now login with your credentials.");
+            
+            // Clear the form
+            registerForm.reset();
+            
+            // Redirect after delay
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 2000);
+        } else {
+            console.error('Registration failed:', result.error);
+            
+            // Handle specific Firebase errors
+            let errorMessage = result.error;
+            if (result.error.includes('email-already-in-use')) {
+                errorMessage = "This email is already registered. Please use a different email or try logging in.";
+            } else if (result.error.includes('weak-password')) {
+                errorMessage = "Password is too weak. Please choose a stronger password.";
+            } else if (result.error.includes('invalid-email')) {
+                errorMessage = "Please enter a valid email address.";
+            }
+            
+            showError(errorMessage);
+        }
+    } catch (error) {
+        console.error('Registration error:', error);
+        showError("An unexpected error occurred. Please try again.");
+    } finally {
+        // Reset button state
+        registerBtn.disabled = false;
+        registerBtn.textContent = 'Register';
+        loadingSpinner.style.display = 'none';
+    }
+});
+
+// Real-time password confirmation validation
+document.getElementById('confirmPassword').addEventListener('input', function() {
+    const password = document.getElementById('newPassword').value;
+    const confirmPassword = this.value;
+    
+    if (confirmPassword && password !== confirmPassword) {
+        this.style.borderColor = '#dc3545';
+    } else {
+        this.style.borderColor = '#ccc';
+    }
+});
+
+// Enhanced form validation
+document.getElementById('newEmail').addEventListener('blur', function() {
+    const email = this.value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+    if (email && !emailRegex.test(email)) {
+        this.style.borderColor = '#dc3545';
+    } else {
+        this.style.borderColor = '#ccc';
+    }
+});
+
+document.getElementById('newPassword').addEventListener('input', function() {
+    const password = this.value;
+    
+    if (password.length > 0 && password.length < 6) {
+        this.style.borderColor = '#dc3545';
+    } else if (password.length >= 6) {
+        this.style.borderColor = '#28a745';
+    } else {
+        this.style.borderColor = '#ccc';
+    }
+});
+</script>
+
+<!-- Footer -->
+<footer class="site-footer">
+<div class="footer-content">
+<div class="footer-section about">
+<h3>About Project</h3>
+<p>Pothole Watch India is a citizen-driven initiative to improve road safety across the country.</p>
+<p>Built with ❤️ by <span class="highlight">Deepthi N</span></p>
+<span class="version">Version 1.0 Beta</span>
+</div>
+
+<div class="footer-section contact">
+<h3>Contact Builder</h3>
+<p>For suggestions and improvements:</p>
+<p class="highlight">ndeepthigowda@gmail.com</p>
+<p>Your feedback helps us grow!</p>
+</div>
+
+<div class="footer-section disclaimer">
+<h3>Disclaimer</h3>
+<p>This project is under active development. New features are being added regularly.</p>
+<p>© 2025 Pothole Watch India</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>This is a public service initiative. Please report responsibly. Together we can make our roads safer.</p>
+</div>
+</footer>
+</body>
+</html>

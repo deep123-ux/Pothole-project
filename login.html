@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Pothole Watch</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+</head>
+<body>
+  <!-- Background Overlay -->
+  <div class="background-overlay"></div>
+
+  <div class="page-heading">
+    <center>
+    <h1>POTHOLE WATCH INDIA 🕳️</h1>
+    </center>
+  </div>
+
+  <div class="login-container">
+    <h2>Welcome Back</h2>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <div class="forgot-link">
+        <a href="forgot.html">Forgot Password?</a>
+      </div>
+      <button type="submit" id="loginBtn">Login</button>
+      <div id="loadingSpinner" style="display: none;">Loading...</div>
+    </form>
+    <p>Don't have an account? <a href="register.html"><i class="fas fa-user-plus"></i> Register here</a></p>
+
+    <!-- Alert Messages -->
+    <div class="alert-container">
+      <div class="alert success">
+        <i class="fas fa-check-circle"></i>
+        <span class="alert-message"></span>
+      </div>
+      <div class="alert error">
+        <i class="fas fa-exclamation-circle"></i>
+        <span class="alert-message"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="firebase-config.js"></script>
+  <script>
+    // Elements
+    const loginForm = document.getElementById('loginForm');
+    const loginBtn = document.getElementById('loginBtn');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const successAlert = document.querySelector('.alert.success');
+    const errorAlert = document.querySelector('.alert.error');
+
+    // Show/hide alert functions
+    function showSuccess(message) {
+      successAlert.querySelector('.alert-message').textContent = message;
+      successAlert.style.display = 'flex';
+      setTimeout(() => successAlert.style.display = 'none', 3000);
+    }
+
+    function showError(message) {
+      errorAlert.querySelector('.alert-message').textContent = message;
+      errorAlert.style.display = 'flex';
+      setTimeout(() => errorAlert.style.display = 'none', 3000);
+    }
+
+    // Login form submission
+    loginForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      // Show loading state
+      loginBtn.disabled = true;
+      loadingSpinner.style.display = 'block';
+
+      try {
+        // Sign in with Firebase
+        const userCredential = await firebase.auth().signInWithEmailAndPassword(email, password);
+        
+        // Store user email in localStorage
+        localStorage.setItem('userEmail', email);
+        
+        showSuccess('Login successful!');
+        
+        // Redirect to report page
+        setTimeout(() => {
+          window.location.href = 'report.html';
+        }, 1000);
+      } catch (error) {
+        console.error('Login error:', error);
+        showError(error.message);
+      } finally {
+        // Reset loading state
+        loginBtn.disabled = false;
+        loadingSpinner.style.display = 'none';
+      }
+    });
+  </script>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>Developed by Deepthi N</p>
+        <p>Email: ndeepthigowda@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

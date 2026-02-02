@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Report Pothole</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="background-overlay"></div>
+
+<div class="page-heading">
+<h1>POTHOLE WATCH INDIA 🕳️</h1>
+</div>
+
+<div class="report-container">
+<h2 id="greeting"></h2>
+
+<form id="reportForm">
+<label>📍 Location:</label>
+<input type="text" id="location" name="location" readonly>
+
+<label>📝 Description:</label>
+<textarea name="description" rows="4" placeholder="Describe the pothole (size, depth, road condition, etc.)..." required></textarea>
+
+<label>📅 Date of Spotting:</label>
+<input type="date" name="date" required>
+
+<label>🚦 Severity:</label>
+<select name="severity" required>
+<option value="">-- Select Severity Level --</option>
+<option value="Low">Low - Minor road damage</option>
+<option value="Moderate">Moderate - Significant damage</option>
+<option value="Severe">Severe - Dangerous condition</option>
+</select>
+
+<label>📷 Upload Photo: <small>(Images only, max 5MB)</small></label>
+<input type="file" id="media" accept="image/*" required>
+<img id="preview" width="100" style="margin-top:10px; display: none;" />
+
+<iframe id="map" width="100%" height="200" style="border:1px solid #ccc; margin-top:10px; display: none;"></iframe>
+
+<button type="submit">Submit Report</button>
+<button type="button" onclick="logout()" class="logout-btn">Logout</button>
+</form>
+</div>
+
+<!-- Firebase SDKs - NO STORAGE SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+<!-- Config + Custom Scripts -->
+<script src="firebase-config.js"></script>
+<script src="report-script.js"></script>
+
+<script>
+// Check authentication on page load
+firebase.auth().onAuthStateChanged(function(user) {
+    if (!user) {
+        alert('Please log in to access this page.');
+        window.location.href = "login.html";
+        return;
+    }
+    
+    // Show greeting
+    const userEmail = user.email;
+    const username = userEmail.split('@')[0];
+    
+    const messages = [
+        `Welcome back, ${username}! Let's make India pothole-free today. 🇮🇳`,
+        `${username}, your alert eyes can save lives. 🛣️ Report responsibly!`,
+        `Citizen Reporter: ${username} — Your city is counting on you! 🕵️‍♂️`,
+        `${username}, you're a true change-maker! Let's fix the roads. 🙌`,
+        `Yo ${username}! Spot a pothole? Let's get it reported fast. 🔍`
+    ];
+    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+    document.getElementById("greeting").innerText = randomMessage;
+});
+
+// Get user location
+if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition((pos) => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        document.getElementById("location").value = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+        
+        // Show map
+        const mapFrame = document.getElementById("map");
+        mapFrame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${lon - 0.01},${lat - 0.01},${lon + 0.01},${lat + 0.01}&marker=${lat},${lon}`;
+        mapFrame.style.display = 'block';
+    }, (error) => {
+        console.error('Geolocation error:', error);
+        alert('Location access denied. Please enter location manually.');
+        document.getElementById("location").removeAttribute('readonly');
+        document.getElementById("location").placeholder = 'Enter location manually (e.g., "MG Road, Bengaluru")';
+    });
+} else {
+    alert('Geolocation is not supported by this browser.');
+    document.getElementById("location").removeAttribute('readonly');
+    document.getElementById("location").placeholder = 'Enter location manually';
+}
+
+// Preview uploaded image and check size
+document.getElementById("media").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    const preview = document.getElementById("preview");
+    
+    if (file) {
+        // Check file size
+        const maxSize = 5 * 1024 * 1024; // 5MB
+        if (file.size > maxSize) {
+            alert('Image file is too large. Please choose an image smaller than 5MB.');
+            e.target.value = '';
+            preview.style.display = 'none';
+            return;
+        }
+        
+        // Check if it's an image
+        if (!file.type.startsWith('image/')) {
+            alert('Please select only image files.');
+            e.target.value = '';
+            preview.style.display = 'none';
+            return;
+        }
+        
+        // Show preview
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+        
+        console.log('Image selected:', {
+            name: file.name,
+            size: Math.round(file.size / 1024) + ' KB',
+            type: file.type
+        });
+    }
+});
+
+// Set default date to today
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    document.querySelector('input[name="date"]').value = today;
+});
+
+// Logout function
+function logout() {
+    firebase.auth().signOut().then(() => {
+        localStorage.clear();
+        window.location.href = "login.html";
+    }).catch((error) => {
+        console.error('Logout error:', error);
+        alert('Logout failed: ' + error.message);
+    });
+}
+</script>
+
+<!-- Footer -->
+<footer class="site-footer">
+<div class="footer-content">
+<div class="footer-section about">
+<h3>About Project</h3>
+<p>Pothole Watch India is a citizen-driven initiative to improve road safety across the country.</p>
+<p>Built with ❤️ by <span class="highlight">Deepthi N</span></p>
+<span class="version">Version 1.0 Beta</span>
+</div>
+
+<div class="footer-section contact">
+<h3>Contact Builder</h3>
+<p>For suggestions and improvements:</p>
+<p class="highlight">ndeepthigowda@gmail.com</p>
+<p>Your feedback helps us grow!</p>
+</div>
+
+<div class="footer-section disclaimer">
+<h3>Disclaimer</h3>
+<p>This project is under active development. New features are being added regularly.</p>
+<p>© 2025 Pothole Watch India</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>This is a public service initiative. Please report responsibly. Together we can make our roads safer.</p>
+</div>
+</footer>
+
+</body>
+</html>

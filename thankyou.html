@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Thank You - Pothole Watch</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="background-overlay"></div>
+
+<div class="page-heading">
+<h1>POTHOLE WATCH INDIA 🕳️</h1>
+</div>
+
+<div class="report-container thankyou-container">
+<h2>🎉 Thank You for Reporting!</h2>
+<div class="report-info">
+<p>Your Report ID: <strong id="reportId">Loading...</strong></p>
+<p class="success-message">
+Your report has been successfully submitted to our database. 
+Our team and local authorities will review it shortly.
+</p>
+<p class="success-message">
+Together we can make our roads safer! Thank you for being a responsible citizen.
+</p>
+<div class="report-status">
+<p><strong>Status:</strong> <span style="color: #ff9800;">Pending Review</span></p>
+<p><small>You will receive email updates about your report status.</small></p>
+</div>
+</div>
+<button onclick="window.location.href='report.html'" class="action-button">Report Another Pothole</button>
+<button onclick="logout()" class="logout-btn" style="margin-top: 10px;">Logout</button>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+<!-- Config -->
+<script src="firebase-config.js"></script>
+
+<script>
+// Get report ID from URL parameters
+const params = new URLSearchParams(window.location.search);
+const reportId = params.get("reportId");
+
+// Display report ID
+document.getElementById("reportId").innerText = reportId || "Unknown";
+
+// Check authentication
+firebase.auth().onAuthStateChanged(function(user) {
+    if (!user) {
+        // User is not signed in
+        alert('Session expired. Please log in again.');
+        window.location.href = "login.html";
+    }
+});
+
+// Logout function
+function logout() {
+    firebase.auth().signOut().then(() => {
+        localStorage.clear();
+        window.location.href = "login.html";
+    }).catch((error) => {
+        console.error('Logout error:', error);
+        alert('Logout failed: ' + error.message);
+    });
+}
+
+// Optional: Fetch and display report details
+if (reportId && reportId !== "Unknown") {
+    // You can add code here to fetch report details from Firestore
+    // and display more information about the submitted report
+}
+</script>
+
+<!-- Footer -->
+<footer class="site-footer">
+<div class="footer-content">
+<div class="footer-section about">
+<h3>About Project</h3>
+<p>Pothole Watch India is a citizen-driven initiative to improve road safety across the country.</p>
+<p>Built with ❤️ by <span class="highlight">Deepthi N</span></p>
+<span class="version">Version 1.0 Beta</span>
+</div>
+
+<div class="footer-section contact">
+<h3>Contact Builder</h3>
+<p>For suggestions and improvements:</p>
+<p class="highlight">ndeepthigowda@gmail.com</p>
+<p>Your feedback helps us grow!</p>
+</div>
+
+<div class="footer-section disclaimer">
+<h3>Disclaimer</h3>
+<p>This project is under active development. New features are being added regularly.</p>
+<p>© 2025 Pothole Watch India</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>This is a public service initiative. Please report responsibly. Together we can make our roads safer.</p>
+</div>
+</footer>
+</body>
+</html>

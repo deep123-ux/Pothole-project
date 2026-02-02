@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forgot Password - Pothole Watch</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page-heading">
+<h1>POTHOLE WATCH INDIA 🕳️</h1>
+</div>
+
+<div class="login-container forgot-container">
+<h2>Reset Password</h2>
+<p class="form-description">Don't worry! We'll help you recover your password.</p>
+<form id="forgotForm">
+<div class="input-field">
+<label for="email">Enter your registered email address:</label>
+<input type="email" id="email" name="email" placeholder="Your email" required>
+</div>
+<button type="submit" id="resetBtn">Send Reset Link</button>
+<div id="loadingSpinner" style="display: none; text-align: center; color: #2e7d32; margin: 10px 0;">Sending reset link...</div>
+<p class="back-link"><a href="login.html">← Back to Login</a></p>
+</form>
+
+<!-- Alert Messages -->
+<div class="alert-container">
+<div class="alert success" style="display: none; background: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin: 10px 0;">
+<span class="alert-message"></span>
+</div>
+<div class="alert error" style="display: none; background: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin: 10px 0;">
+<span class="alert-message"></span>
+</div>
+</div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+<!-- Config -->
+<script src="firebase-config.js"></script>
+
+<script>
+// Elements
+const forgotForm = document.getElementById('forgotForm');
+const resetBtn = document.getElementById('resetBtn');
+const loadingSpinner = document.getElementById('loadingSpinner');
+const successAlert = document.querySelector('.alert.success');
+const errorAlert = document.querySelector('.alert.error');
+
+// Show/hide alert functions
+function showSuccess(message) {
+    successAlert.querySelector('.alert-message').textContent = message;
+    successAlert.style.display = 'block';
+    errorAlert.style.display = 'none';
+    setTimeout(() => successAlert.style.display = 'none', 8000);
+}
+
+function showError(message) {
+    errorAlert.querySelector('.alert-message').textContent = message;
+    errorAlert.style.display = 'block';
+    successAlert.style.display = 'none';
+    setTimeout(() => errorAlert.style.display = 'none', 5000);
+}
+
+forgotForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    
+    const email = document.getElementById("email").value.trim();
+
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        showError("Please enter a valid email address.");
+        return;
+    }
+
+    try {
+        // Show loading state
+        resetBtn.disabled = true;
+        resetBtn.textContent = 'Sending...';
+        loadingSpinner.style.display = 'block';
+
+        // Send password reset email using Firebase Helper
+        const result = await FirebaseHelper.resetPassword(email);
+        
+        if (result.success) {
+            showSuccess("Password reset link sent to your email! Check your inbox and spam folder.");
+            document.getElementById("email").value = ''; // Clear the input
+            
+            // Redirect to login after delay
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 3000);
+        } else {
+            showError(result.error || "Failed to send reset email. Please try again.");
+        }
+    } catch (error) {
+        console.error('Password reset error:', error);
+        showError("An error occurred. Please try again.");
+    } finally {
+        // Reset button state
+        resetBtn.disabled = false;
+        resetBtn.textContent = 'Send Reset Link';
+        loadingSpinner.style.display = 'none';
+    }
+});
+</script>
+
+<!-- Footer -->
+<footer class="site-footer">
+<div class="footer-content">
+<div class="footer-section">
+<h3>Contact</h3>
+<p>Developed by Deepthi N</p>
+<p>Email: ndeepthigowda@gmail.com</p>
+</div>
+</div>
+</footer>
+</body>
+</html>
